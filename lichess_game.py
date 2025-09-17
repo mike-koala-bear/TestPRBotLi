@@ -146,7 +146,10 @@ class Lichess_Game:
                 self.board.push(move_response.move)
                 await self.engine.start_pondering(self.board)
 
-                game_print(f'{move_response.public_message} {move_response.private_message}'.strip(), game_id=self.game_info.id)
+                game_print(
+                    f"{move_response.public_message} {move_response.private_message}".strip(),
+                    game_id=self.game_info.id
+                )
                 self.last_message = move_response.public_message
                 self.last_pv = move_response.pv
                 return Lichess_Move(move_response.move.uci(),

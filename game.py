@@ -8,6 +8,7 @@ from config import Config
 from lichess_game import Lichess_Game
 from utils import cprint
 
+
 class Game:
     def __init__(self, api: API, config: Config, username: str, game_id: str) -> None:
         self.api = api
