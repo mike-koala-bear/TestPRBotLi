@@ -1,12 +1,12 @@
-from rich.text import Text
 from itertools import cycle
+from rich.text import Text
 from rich.console import Console
 
 console = Console()
 
 
 def parse_time_control(time_control: str) -> tuple[int, int]:
-    initial_time_str, increment_str = time_control.split('+')
+    initial_time_str, increment_str = time_control.split("+")
     initial_time = int(float(initial_time_str) * 60)
     increment = int(increment_str)
     return initial_time, increment
@@ -19,6 +19,7 @@ _color_index = 0
 
 
 def get_game_color(game_id: str) -> str:
+    # pylint: disable=global-statement
     global _color_index
     if game_id not in _game_color_map:
         _game_color_map[game_id] = GAME_COLORS[_color_index % len(GAME_COLORS)]
